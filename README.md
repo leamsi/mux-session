@@ -1,6 +1,6 @@
 # Mux Session Manager
 
-A unified session state manager for `screen` and `tmux`, based on the original `sessions_bashrc`.
+A unified session state manager for `screen` and `tmux`, based on the original `sessions_bashrc` that I never published, but I've used for over 12 years professionaly.
 
 ## Features
 
@@ -8,7 +8,7 @@ A unified session state manager for `screen` and `tmux`, based on the original `
 - **Title Persistence**: Saves and restores window titles.
 - **Isolated History**: Each window/pane gets its own shell history file.
 - **Per-window Config**: Source a custom `sessionrc` for specific windows.
-- **Unified Support**: Works seamlessly in both `screen` and `tmux`.
+- **Unified Support**: Works in both `screen` and `tmux`.
 
 ## Installation
 
@@ -40,3 +40,25 @@ State is saved automatically when the shell exits or receives an interrupt signa
 - Bash
 - `tmux` or `screen`
 - Standard Unix utilities (`mkdir`, `cat`, etc.)
+
+For `tmux` you should configure it to not change your title automatically, or
+otherwise mess with the config so that it keeps your custom title. I use
+this:
+
+```
+set -g allow-rename off
+
+# Show tmux pane id, pane name (with this script) and any app-exported title in
+# the terminal window.
+set -g set-titles on
+set -g set-titles-string "tmux[#S:#I] - #W #{?pane_title, | #T,}"
+```
+
+For screen, it should just work. You can show the window title in your terminal
+window using this:
+
+```
+hardstatus string "screen[%n] - %t %? | %h"
+hardstatus off
+termcapinfo xterm 'hs:ts=\E]2;:fs=\007:ds=\E]2;screen\007'
+```
